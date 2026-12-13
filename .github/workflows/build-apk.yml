@@ -23,11 +23,10 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
-          # Pin a known stable command-line tools release instead of the
-          # newest release, which may cause sdkmanager setup failures.
-          cmdline-tools-version: 11076708
+          # Do not request the removed "tools" SDK package.
+          packages: platform-tools
 
       - name: Install Android SDK packages
         run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
